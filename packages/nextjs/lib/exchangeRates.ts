@@ -123,7 +123,7 @@ const rateGuards: Record<string, { min: number; max: number; fallback?: number }
 };
 
 // Constants
-const PRIME_FACTOR = 1.073;
+const PRIME_FACTOR =  1.37;
 const UPDATE_INTERVAL_MS = 24 * 60 * 60 * 1000;
 const SMOOTHING_THRESHOLD = 0.02;
 const RATE_EXPIRY_MS = 24 * 60 * 60 * 1000;
@@ -429,17 +429,17 @@ function applyGuard(symbol: string, rate: number): number {
 
 function calculateGBDoRate(rates: StablecoinRate[]): number {
 
-  const globalFiatStableRates = rates.filter(
-    r => r.healthy && stableCurrencies.includes(r.currency) && r.symbol !== "GBDo"
+  const basketRates = stableCurrencies.map(symbol => { const guard = rateGuards[symbol]; const fetched = rates.find(r => r.symbol === symbol); return fetched && fetched.healthy && guard && fetched.rate >= guard.min && fetched.rate <= guard.max ? fetched.rate : guard ? (guard.fallback ?? (guard.min + guard.max) / 2) : (fetched?.rate ?? 0); }); const globalFiatStableRates = basketRates.map(rate => ({ rate })); const unusedRatesFilter = rates.filter(
+    r => stableCurrencies.includes(r.symbol)
   );
 
   if (globalFiatStableRates.length > 0) {
-    const avg = globalFiatStableRates.reduce((sum, r) => sum + r.rate, 0) / globalFiatStableRates.length;
+    const avg = globalFiatStableRates.reduce((sum, r) => sum + r.rate, 0) / stableCurrencies.length;
     return avg * PRIME_FACTOR;
   }
 
   // Find all configured symbols EXCEPT GBDo itself
-  const configuredSymbols = Object.keys(rateGuards).filter(sym => sym !== "GBDo");
+  const configuredSymbols = stableCurrencies;
   let runningFallbackSum = 0;
   let validAssetCount = 0;
 
@@ -454,7 +454,7 @@ function calculateGBDoRate(rates: StablecoinRate[]): number {
   }
 
   // Return the true configuration baseline scaled by your multiplier factor
-  const dynamicConfigBaseline = (runningFallbackSum / validAssetCount) * PRIME_FACTOR;
+  const dynamicConfigBaseline = (basketRates.reduce((sum, rate) => sum + rate, 0) / stableCurrencies.length) * PRIME_FACTOR;
   return dynamicConfigBaseline;
 }
 

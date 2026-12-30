@@ -27,7 +27,7 @@ export interface StablecoinRate {
   rateAgainstGBDo?: number;
 }
 
-const PRIME_FACTOR = 1.481;
+const PRIME_FACTOR =  1.37;
 const SMOOTHING_THRESHOLD = 0.02;
 
 let cachedGBDoRate: number | null = null;

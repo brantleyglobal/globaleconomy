@@ -250,43 +250,43 @@ const CheckoutModalBase = (
     let subtotalGBDo = (basePrice + vTotal) * quantity;
     //console.log("[Pricing] Subtotal before Fees:", subtotalGBDo);
 
-    // Apply fee based on method
+    // Platform/protocol fee 0.25% (own charge, all methods); payment-method fee below is additional (Stripe/card etc.)    const platformFeeGBDo = subtotalGBDo * 0.0025;    subtotalGBDo += platformFeeGBDo;
     if (method === "stable" || method === "native") {
       const fee = 0;
       subtotalGBDo += fee;
 
     } else if (method === "paypal") {
-      const fee = subtotalGBDo * 0.0395 + 0.13;
+      const fee = subtotalGBDo * 0.0395 + 0.13 / exchangeData.gbdoRate;
       subtotalGBDo += fee;
 
     } else if (method === "cash") {
       // You MUST detect debit vs credit BEFORE this point
       /*if (cardType === "debit") {
-        const fee = subtotalGBDo * 0.008 + 0.13;   // ~0.8% + 0.13
+        const fee = subtotalGBDo * 0.008 + 0.13 / exchangeData.gbdoRate;   // ~0.8% + 0.13
         subtotalGBDo += fee;
       } else if (cardType === "credit") {
-        const fee = subtotalGBDo * 0.02 + 0.13;    // ~2.0% + 0.13
+        const fee = subtotalGBDo * 0.02 + 0.13 / exchangeData.gbdoRate;    // ~2.0% + 0.13
         subtotalGBDo += fee;
       } else {
         // fallback for commercial/premium cards
-        const fee = subtotalGBDo * 0.025 + 0.13;
+        const fee = subtotalGBDo * 0.025 + 0.13 / exchangeData.gbdoRate;
         subtotalGBDo += fee;
       }*/
-      const fee = subtotalGBDo * 0.029 + 0.30;
+      const fee = subtotalGBDo * 0.029 + 0.30 / exchangeData.gbdoRate;
       subtotalGBDo += fee;
 
     } else if (method === "applepay") {
       // Apple Pay uses the underlying card type
       if (cardType === "debit") {
-        const fee = subtotalGBDo * 0.008 + 0.13;
+        const fee = subtotalGBDo * 0.008 + 0.13 / exchangeData.gbdoRate;
         subtotalGBDo += fee;
       } else {
-        const fee = subtotalGBDo * 0.02 + 0.13;
+        const fee = subtotalGBDo * 0.02 + 0.13 / exchangeData.gbdoRate;
         subtotalGBDo += fee;
       }
 
     } else if (method === "affirm" || method === "klarna" || method === "afterpay") {
-      const fee = subtotalGBDo * 0.06 + 0.13;  // BNPL estimated
+      const fee = subtotalGBDo * 0.06 + 0.13 / exchangeData.gbdoRate;  // BNPL estimated
       subtotalGBDo += fee;
     }
 
