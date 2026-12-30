@@ -343,7 +343,7 @@ const CheckoutModalBase = (
       quantity
     );
 
-    const {finalPrice,variationTotal}=__b; console.log("Total: ", finalPrice);
+    const {finalPrice,variationTotal}=_b; console.log("Total: ", finalPrice);
     console.log("Variation Total: ", variationTotal);
 
 
