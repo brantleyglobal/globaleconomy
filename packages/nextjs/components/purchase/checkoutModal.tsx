@@ -331,13 +331,13 @@ const CheckoutModalBase = (
   const [finalizing, setFinalizing] = useState(true);
 
   async function handleNext() {
-    const exchangeData:any = paymentMethod==="cash" ? {rates:[{symbol:"GBDo",rateAgainstGBDo:1}],gbdoRate:1} : await Promise.race([getExchangeRates(),new Promise<any>(res=>setTimeout(()=>res({rates:[{symbol:tokenSymbol,rateAgainstGBDo:1}],gbdoRate:1}),8000))]);
+    const exchangeData:any = paymentMethod==="cash" ? {rates:[{symbol:"GBDo",rate:1}],gbdoRate:1} : await Promise.race([getExchangeRates(),new Promise<any>(res=>setTimeout(()=>res({rates:[{symbol:tokenSymbol,rate:1}],gbdoRate:1}),8000))]);
 
     const calcResult:any = await calculateTotalPrice(
       selectedVariations,
       paymentMethod,
       cardType,
-      tokenSymbol,
+      paymentMethod === "cash" ? "GBDo" : tokenSymbol,
       exchangeData,
       basePriceInGBDo,
       quantity
@@ -381,13 +381,13 @@ const CheckoutModalBase = (
     }
 
     try {
-      const exchangeData:any = paymentMethod==="cash" ? {rates:[{symbol:"GBDo",rateAgainstGBDo:1}],gbdoRate:1} : await Promise.race([getExchangeRates(),new Promise<any>(res=>setTimeout(()=>res({rates:[{symbol:tokenSymbol,rateAgainstGBDo:1}],gbdoRate:1}),8000))]);
+      const exchangeData:any = paymentMethod==="cash" ? {rates:[{symbol:"GBDo",rate:1}],gbdoRate:1} : await Promise.race([getExchangeRates(),new Promise<any>(res=>setTimeout(()=>res({rates:[{symbol:tokenSymbol,rate:1}],gbdoRate:1}),8000))]);
 
       const calcResult:any = await calculateTotalPrice(
         selectedVariations,
         paymentMethod,
         cardType,
-        tokenSymbol,
+        paymentMethod === "cash" ? "GBDo" : tokenSymbol,
         exchangeData,
         basePriceInGBDo,
         quantity
