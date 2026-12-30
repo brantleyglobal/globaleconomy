@@ -160,7 +160,7 @@ export const CheckoutReviewStep: React.FC<Props> = ({
             <p>
               Protocol Fee:{" "}
               <span className="font-semibold text-white">
-                {((Number(estimatedTotal) * 25) / 10_000).toFixed(2)}
+                {(0).toFixed(2)}
                 {((Number(estimatedTotal) * 25) / 10_000).toLocaleString("en-US", {
                   minimumFractionDigits: 2,
                   maximumFractionDigits: 2
