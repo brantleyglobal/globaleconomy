@@ -1,6 +1,4 @@
 "use client";
-import { getEmailValidationError } from "../../lib/emailValidation";
-
 
 import React, { useEffect, useState, useMemo, useRef } from "react";
 import {
@@ -513,7 +511,7 @@ export const Faucet = ({ openWalletModal }: { openWalletModal?: () => void }) =>
                     className={`input w-full bg-black mt-2 rounded-md outline-none focus:outline-none ring-none border-none text-white placeholder:text-white/50 hover:bg-secondary/5 ${
                       emailError ? "border-red-500" : ""
                     }`}
-                   onBlur={(e)=>{const err=getEmailValidationError(e.currentTarget.value);e.currentTarget.setCustomValidity(err);e.currentTarget.reportValidity();}}/>
+                  />
                   {emailError && (
                     <p className="text-red-500 text-xs mt-1">{emailError}</p>
                   )}

@@ -1,6 +1,4 @@
 "use client";
-import { getEmailValidationError } from "../../lib/emailValidation";
-
 import React, { useRef, useState } from "react";
 import dynamic from "next/dynamic"; // Add this if it's missing
 
@@ -101,7 +99,7 @@ export const EmailModal: React.FC<EmailModalProps> = ({ isOpen, onClose }) => {
           required
           placeholder="email@example.com"
           className="w-full px-4 py-3 rounded bg-white/5 placeholder-gray-500 hover:bg-secondary/5 focus:outline-none"
-         onBlur={(e)=>{const err=getEmailValidationError(e.currentTarget.value);e.currentTarget.setCustomValidity(err);e.currentTarget.reportValidity();}}/>
+        />
         <input
           type="text"
           name="from_subject"
