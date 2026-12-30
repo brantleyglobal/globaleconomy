@@ -2,6 +2,8 @@
   "name": "@se-2/nextjs",
   "private": true,
   "version": "0.1.0",
+  "packageManager": "yarn@4.9.1",
+  "engines": { "node": "22.x" },
   "scripts": {
     "next:dev": "next dev",
     "wrangler:dev": "wrangler pages dev",
