@@ -138,7 +138,7 @@ export const CheckoutReviewStep: React.FC<Props> = ({
   }
 
   const estimatedTotalNumber = Number(estimatedTotal) || 0;
-  const totalIncludingShipping = (estimatedTotalNumber + shippingCost);
+  const totalIncludingShipping = (estimatedTotalNumber + shippingCost);  const paymentFeeRate = paymentMethod === "cash" ? 0.029 : paymentMethod === "paypal" ? 0.0395 : paymentMethod === "applepay" ? 0.02 : paymentMethod === "affirm" || paymentMethod === "klarna" || paymentMethod === "afterpay" ? 0.06 : 0;  const paymentFeeFixedUSD = paymentMethod === "cash" ? 0.3 : paymentMethod === "paypal" || paymentMethod === "applepay" || paymentMethod === "affirm" || paymentMethod === "klarna" || paymentMethod === "afterpay" ? 0.13 : 0;  const productTotal = (estimatedTotalNumber - paymentFeeFixedUSD / tokenRate) / (1 + 0.0025 + paymentFeeRate);  const platformFee = productTotal * 0.0025;  const paymentFee = productTotal * paymentFeeRate + paymentFeeFixedUSD / tokenRate;
 
   return (
     <div className="flex flex-col h-full flex-full">
@@ -156,7 +156,7 @@ export const CheckoutReviewStep: React.FC<Props> = ({
           <p className="text-white/80 tracking-wide text-xs font-semibold">
             Method: <span className="font-semibold text-white">{paymentMethod === "cash" ? "USD" : tokenSymbol}</span>
           </p>
-          {paymentMethod === "stable" && tokenSymbol !== "GBDo" && (
+          {(
             <p>
               Protocol Fee:{" "}
               <span className="font-semibold text-white">
@@ -170,13 +170,13 @@ export const CheckoutReviewStep: React.FC<Props> = ({
           )}
           {paymentMethod === "cash" && (
             <p className="text-warning text-xs">
-              Stripe Processing Fee applies (2.9% + $0.30 USD)
+              Stripe Fee (2.9% + $0.30): {paymentFee.toFixed(2)} USD
             </p>
           )}
           <p className="text-white/80 tracking-wide text-xs font-semibold">
             Product Total:{" "}
             <span className="bg-ghost text-white px-2 py-1 rounded-full font-semibold">
-              {Number(estimatedTotal).toLocaleString("en-US", {
+              {productTotal.toLocaleString("en-US", {
                 minimumFractionDigits: 2,
                 maximumFractionDigits: 2
               })} {paymentMethod === "cash" ? "USD" : tokenSymbol}
