@@ -1,4 +1,6 @@
 "use client";
+import { getEmailValidationError } from "../../../lib/emailValidation";
+
 
 import React, { useState, useEffect } from "react";
 import { useCheckoutStore } from "~~/components/purchase/useCheckoutStore";
@@ -21,8 +23,7 @@ export const ShippingInfoStep: React.FC<{ currentStep: number; setCurrentStep: (
   const [emailError, setEmailError] = useState("");
     
   // Basic email validation regex
-  const validateEmail = (email: string): boolean => {
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const validateEmail = (email: string) => getEmailValidationError(email) === "";
     return emailRegex.test(email);
   };
 
@@ -99,7 +100,7 @@ export const ShippingInfoStep: React.FC<{ currentStep: number; setCurrentStep: (
           className={`input w-full bg-black mt-2 rounded-md outline-none focus:outline-none ring-none border-none text-white placeholder:text-white/50 hover:bg-secondary/5 ${
           emailError ? "border-red-500" : ""
           }`}
-        />
+         onBlur={(e)=>{const err=getEmailValidationError(e.currentTarget.value);e.currentTarget.setCustomValidity(err);e.currentTarget.reportValidity();}}/>
         {emailError && (
             <p className="text-red-500 text-xs mt-1">{emailError}</p>
         )}

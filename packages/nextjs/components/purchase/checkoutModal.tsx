@@ -250,7 +250,8 @@ const CheckoutModalBase = (
     let subtotalGBDo = (basePrice + vTotal) * quantity;
     //console.log("[Pricing] Subtotal before Fees:", subtotalGBDo);
 
-    // Platform/protocol fee 0.25% (own charge, all methods); payment-method fee below is additional (Stripe/card etc.)    const platformFeeGBDo = subtotalGBDo * 0.0025;    subtotalGBDo += platformFeeGBDo;
+    // Platform/protocol fee 0.25% (own charge, all methods); payment-method fee below is additional (Stripe/card etc.)    const productGBDo = subtotalGBDo;
+    const platformFeeGBDo = subtotalGBDo * 0.0025;    subtotalGBDo += platformFeeGBDo;
     if (method === "stable" || method === "native") {
       const fee = 0;
       subtotalGBDo += fee;

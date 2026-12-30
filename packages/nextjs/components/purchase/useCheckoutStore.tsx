@@ -33,6 +33,7 @@ export type CheckoutState = {
   quantity: number;
   tokenSymbol: string;
   estimatedTotal: string;
+  breakdown: { product: number; platformFee: number; paymentFee: number; finalPrice: number } | null;
   estimatedEscrow: string;
   buyer: string;
   paymentMethod: PaymentMethod;
@@ -62,7 +63,7 @@ export const useCheckoutStore = create<CheckoutState>((set) => ({
   asset: null,
   quantity: 1,
   tokenSymbol: "GBDo",
-  estimatedTotal: "0.00",
+  estimatedTotal: "0.00", breakdown: null,
   estimatedEscrow: "0.00",
   buyer: "",
   paymentMethod: "native",

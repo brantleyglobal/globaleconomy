@@ -37,7 +37,7 @@ export function ConfirmStep({
 }: Props) {
   const [showWalletNotice, setShowWalletNotice] = useState(false);
 
-  return (
+  const _amt=Number((summary as any)?.amount ?? amount ?? 0); const protocolFee=_amt*0.0025; const netAmount=_amt*0.9975; const gbdoFromNet=netAmount/1.05; return (
     <div className="flex flex-col flex-full h-full">
       <div className="flex justify-between items-center mb-4">
         <div>

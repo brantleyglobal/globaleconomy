@@ -1,4 +1,6 @@
 "use client";
+import { getEmailValidationError } from "../../../lib/emailValidation";
+
 
 import React, { useState } from "react";
 import HelpOutlineIcon from "@mui/icons-material/HelpOutline";
@@ -138,7 +140,7 @@ export const RefundStep: React.FC<RefundStepProps> = ({
           className={`input w-full bg-black mt-2 rounded-md p-3 text-sm border-none text-white placeholder:text-white/30 outline-none focus:outline-none ${
             emailError ? "border-red-500" : ""
           }`}
-        />
+         onBlur={(e)=>{const err=getEmailValidationError(e.currentTarget.value);e.currentTarget.setCustomValidity(err);e.currentTarget.reportValidity();}}/>
         {emailError && <p className="text-red-500 text-xs mt-1">{emailError}</p>}
       </div>
 

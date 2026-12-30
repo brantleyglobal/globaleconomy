@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState }, { useState } from "react";
 import { useCheckoutStore } from "~~/components/purchase/useCheckoutStore";
 import { supportedTokens } from "~~/components/constants/tokens";
 import { WalletConnectButton } from "~~/utils/globalEco/walletConnectButton";
@@ -56,9 +56,9 @@ export const PaymentMethodStep: React.FC<Props> = ({ currentStep, setCurrentStep
               </div>
             )}
             <button
-              onClick={() => setField("tokenSymbol", "GBDo")}
+              onClick={() => { setField("tokenSymbol", "GBDo"); setField("paymentMethod", "native"); }}
               className={`w-full block rounded-lg px-4 pt-4 pb-2 bg-black/40 hover:bg-secondary/10 transition-colors text-left ${
-                paymentMethod === "native" ? "bg-secondary/20" : ""
+                paymentMethod === "native" ? "bg-secondary/20 ring-2 ring-green-400" : ""
               }`}
               disabled={paymentMethod === "native" && rpcUp === false}
             >
@@ -80,7 +80,7 @@ export const PaymentMethodStep: React.FC<Props> = ({ currentStep, setCurrentStep
               role="button"
               onClick={() => setField("paymentMethod", "stable")}
               className={`w-full block rounded-lg p-4 bg-black/40 hover:bg-secondary/10 transition-colors text-left cursor-pointer ${
-                paymentMethod === "stable" ? "bg-secondary/20" : ""
+                paymentMethod === "stable" ? "bg-secondary/20 ring-2 ring-green-400" : ""
               }`}
             >
               <div className="w-full flex justify-between items-center mt-2">
@@ -142,13 +142,13 @@ export const PaymentMethodStep: React.FC<Props> = ({ currentStep, setCurrentStep
             className={`max-h-[300px] sm:max-h-[300px] max-h-[200px] mt-4 overflow-y-auto rounded-lg border border-secondary/30 transition-all`}
           >
             <button
-              onClick={() => setField("paymentMethod", "cash")}
+              onClick={() => setField("paymentMethod", "cash"); setField("tokenSymbol", "GBDo")}
               className={`w-full block rounded-lg p-4 bg-black/40 hover:bg-secondary/10 transition-colors text-left ${
-                paymentMethod === "cash" ? "bg-secondary/20" : ""
+                paymentMethod === "cash" ? "bg-secondary/20 ring-2 ring-green-400" : ""
               }`}
             >
               <div>
-                <h4 className="text-md font-light mt-2 text-white">STRIPE CREDIT/DEBIT</h4>
+                <h4 className="text-md font-light mt-2 text-white">STRIPE CREDIT/DEBIT {paymentMethod === "cash" ? "✓ Selected" : ""}</h4>
                 <p className="text-xs text-white mt-6">
                   No wallet required. Processing fee: 2.9% + $0.30 USD.
                 </p>
@@ -282,7 +282,7 @@ function SlidePanel({
                 clipRule="evenodd"
               />
             </svg>
-          </button>
+          </button>{isDisabled && <p className="text-xs text-red-500 mt-2">Select Stripe to continue without a wallet, or connect a wallet for GBDo/Stablecoin.</p>}
         </div>
         {/* Render children instead of description */}
         <div>{children}</div>
