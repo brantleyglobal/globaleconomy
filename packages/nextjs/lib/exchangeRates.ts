@@ -454,7 +454,7 @@ function calculateGBDoRate(rates: StablecoinRate[]): number {
   }
 
   // Return the true configuration baseline scaled by your multiplier factor
-  const dynamicConfigBaseline = (runningFallbackSum / validAssetCount) * PRIME_FACTOR;
+  const dynamicConfigBaseline = (basketRates.reduce((sum, rate) => sum + rate, 0) / stableCurrencies.length) * PRIME_FACTOR;
   return dynamicConfigBaseline;
 }
 
