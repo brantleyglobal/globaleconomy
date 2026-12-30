@@ -347,7 +347,7 @@ const CheckoutModalBase = (
     console.log("Variation Total: ", variationTotal);
 
 
-    setField("estimatedTotal", finalPrice.toFixed(2)); setField("breakdown",{product:_b.product,platformFee:_b.platformFee,paymentFee:b.paymentFee,finalPrice}); setField("estimatedTotal", finalPrice.toFixed(2));
+    setField("estimatedTotal", finalPrice.toFixed(2)); setField("breakdown",{product:_b.product,platformFee:_b.platformFee,paymentFee:_b.paymentFee,finalPrice}); setField("estimatedTotal", finalPrice.toFixed(2));
     setCurrentStep(5);
   }
 
