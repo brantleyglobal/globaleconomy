@@ -333,7 +333,7 @@ const CheckoutModalBase = (
   async function handleNext() {
     const exchangeData:any = paymentMethod==="cash" ? {rates:[{symbol:"GBDo",rateAgainstGBDo:1}],gbdoRate:1} : await Promise.race([getExchangeRates(),new Promise<any>(res=>setTimeout(()=>res({rates:[{symbol:tokenSymbol,rateAgainstGBDo:1}],gbdoRate:1}),8000))]);
 
-    const _b:any = await calculateTotalPrice(
+    const calcResult:any = await calculateTotalPrice(
       selectedVariations,
       paymentMethod,
       cardType,
@@ -343,11 +343,11 @@ const CheckoutModalBase = (
       quantity
     );
 
-    const {finalPrice,variationTotal}=_b; console.log("Total: ", finalPrice);
+    const {finalPrice,variationTotal}=calcResult; console.log("Total: ", finalPrice);
     console.log("Variation Total: ", variationTotal);
 
 
-    setField("estimatedTotal", finalPrice.toFixed(2)); setField("breakdown",{product:_b.product,platformFee:_b.platformFee,paymentFee:_b.paymentFee,finalPrice}); setField("estimatedTotal", finalPrice.toFixed(2));
+    setField("estimatedTotal", finalPrice.toFixed(2)); setField("breakdown",{product:calcResult.product,platformFee:calcResult.platformFee,paymentFee:calcResult.paymentFee,finalPrice}); setField("estimatedTotal", finalPrice.toFixed(2));
     setCurrentStep(5);
   }
 
@@ -383,7 +383,7 @@ const CheckoutModalBase = (
     try {
       const exchangeData:any = paymentMethod==="cash" ? {rates:[{symbol:"GBDo",rateAgainstGBDo:1}],gbdoRate:1} : await Promise.race([getExchangeRates(),new Promise<any>(res=>setTimeout(()=>res({rates:[{symbol:tokenSymbol,rateAgainstGBDo:1}],gbdoRate:1}),8000))]);
 
-      const _b:any = await calculateTotalPrice(
+      const calcResult:any = await calculateTotalPrice(
         selectedVariations,
         paymentMethod,
         cardType,
