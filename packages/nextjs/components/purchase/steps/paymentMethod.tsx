@@ -6,7 +6,7 @@ import { supportedTokens } from "~~/components/constants/tokens";
 import { WalletConnectButton } from "~~/utils/globalEco/walletConnectButton";
 import { WalletIcon, ExclamationCircleIcon } from '@heroicons/react/24/outline';
 import { useAccount } from "wagmi";
-import { useRpcStatus } from "~~/hooks/globalEco/statusRpc";
+
 
 type Props = {
   currentStep: number;
@@ -28,7 +28,7 @@ export const PaymentMethodStep: React.FC<Props> = ({ currentStep, setCurrentStep
   const [showWalletNotice, setShowWalletNotice] = useState(false);
   const [selectedTokenSymbol, setSelectedTokenSymbol] = useState<string>("");
   const [showStablecoinInfo, setShowStablecoinInfo] = useState(false);
-  const rpcUp = useRpcStatus();
+
 
   const getNetwork = (symbol: string, address: string): string => {
     if (symbol === "BTC") return "Bitcoin";
@@ -50,22 +50,17 @@ export const PaymentMethodStep: React.FC<Props> = ({ currentStep, setCurrentStep
         <div className="flex flex-col justify-between rounded-xl"> 
           {/* Native Token */}
           <div className={`max-h-[300px] sm:max-h-[300px] max-h-[200px] overflow-y-auto rounded-lg border border-secondary/30 transition-all`}>
-            {paymentMethod === "native" && rpcUp === false && (
-              <div className="bg-red-500/50 text-white text-xs p-3 rounded mb-3">
-                Native currency purchases temporarily unavailable. Please try again later.
-              </div>
-            )}
-            <button
+                        <button
               onClick={() => { setField("tokenSymbol", "GBDo"); setField("paymentMethod", "native"); }}
               className={`w-full block rounded-lg px-4 pt-4 pb-2 bg-black/40 hover:bg-secondary/10 transition-colors text-left ${
-                paymentMethod === "native" ? "bg-secondary/20 ring-2 ring-green-400" : ""
+                paymentMethod === "native" ? "bg-secondary/20" : ""
               }`}
               
             >
               <div>
                 <h4 className="flex items-center gap-2 text-md mt-2 font-semibold text-white">
                   <img src="/globalw.png" alt="GBDo Symbol" className="w-4 h-4" />
-                  Global Dollar (GBDo) {paymentMethod === "native" ? " Selected" : ""}
+                  Global Dollar (GBDo) 
                 </h4>
                 <p className="text-xs text-white mt-4">Requires wallet connection.</p>
               </div>
@@ -80,11 +75,11 @@ export const PaymentMethodStep: React.FC<Props> = ({ currentStep, setCurrentStep
               role="button"
               onClick={() => setField("paymentMethod", "stable")}
               className={`w-full block rounded-lg p-4 bg-black/40 hover:bg-secondary/10 transition-colors text-left cursor-pointer ${
-                paymentMethod === "stable" ? "bg-secondary/20 ring-2 ring-green-400" : ""
+                paymentMethod === "stable" ? "bg-secondary/20" : ""
               }`}
             >
               <div className="w-full flex justify-between items-center mt-2">
-                <h4 className="text-md font-light mt-2 text-white">STABLECOIN {paymentMethod === "stable" ? " Selected" : ""}</h4>
+                <h4 className="text-md font-light mt-2 text-white">STABLECOIN </h4>
               </div>
 
               <p className="text-xs text-justify text-white">
@@ -144,11 +139,11 @@ export const PaymentMethodStep: React.FC<Props> = ({ currentStep, setCurrentStep
             <button
               onClick={() => { setField("paymentMethod", "cash"); setField("tokenSymbol", "GBDo"); }}
               className={`w-full block rounded-lg p-4 bg-black/40 hover:bg-secondary/10 transition-colors text-left ${
-                paymentMethod === "cash" ? "bg-secondary/20 ring-2 ring-green-400" : ""
+                paymentMethod === "cash" ? "bg-secondary/20" : ""
               }`}
             >
               <div>
-                <h4 className="text-md font-light mt-2 text-white">STRIPE CREDIT/DEBIT {paymentMethod === "cash" ? "✓ Selected" : ""}</h4>
+                <h4 className="text-md font-light mt-2 text-white">STRIPE CREDIT/DEBIT </h4>
                 <p className="text-xs text-white mt-6">
                   No wallet required. Processing fee: 2.9% + $0.30 USD.
                 </p>
