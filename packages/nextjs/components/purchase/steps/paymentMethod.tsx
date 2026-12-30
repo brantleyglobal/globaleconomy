@@ -65,7 +65,7 @@ export const PaymentMethodStep: React.FC<Props> = ({ currentStep, setCurrentStep
               <div>
                 <h4 className="flex items-center gap-2 text-md mt-2 font-semibold text-white">
                   <img src="/globalw.png" alt="GBDo Symbol" className="w-4 h-4" />
-                  Global Dollar (GBDo)
+                  Global Dollar (GBDo) {paymentMethod === "native" ? " Selected" : ""}
                 </h4>
                 <p className="text-xs text-white mt-4">Requires wallet connection.</p>
               </div>
@@ -84,7 +84,7 @@ export const PaymentMethodStep: React.FC<Props> = ({ currentStep, setCurrentStep
               }`}
             >
               <div className="w-full flex justify-between items-center mt-2">
-                <h4 className="text-md font-light mt-2 text-white">STABLECOIN</h4>
+                <h4 className="text-md font-light mt-2 text-white">STABLECOIN {paymentMethod === "stable" ? " Selected" : ""}</h4>
               </div>
 
               <p className="text-xs text-justify text-white">
