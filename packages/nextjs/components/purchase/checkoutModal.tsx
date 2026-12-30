@@ -9,7 +9,7 @@ import { supportedTokens } from "../constants/tokens";
 import { StablecoinRate, getExchangeRates } from "~~/lib/exchangeRates";
 import { GLOBALCHAIN } from "~~/utils/globalEco/customChains";
 import deployments from "~~/lib/contracts/deployments.json";
-import { toast } from "react-hot-toast";
+import { toast } from "react-hot-toast"; import { getEmailValidationError } from "~~/lib/emailValidation";
 import { initiatePurchase } from "~~/components/purchase/usePurchaseHandler";
 import { PaymentMethodStep } from "~~/components/purchase//steps/paymentMethod";
 import { SystemConfigurationStep } from "~~/components/purchase/steps/systemConfiguration";
@@ -330,7 +330,7 @@ const CheckoutModalBase = (
 
   const [finalizing, setFinalizing] = useState(true);
 
-  async function handleNext() {
+  async function handleNext() { const emailError = getEmailValidationError(useCheckoutStore.getState().shippingInfo?.email ?? ""); if (emailError) { toast.error(emailError); return; }
     const exchangeData:any = paymentMethod==="cash" ? {rates:[{symbol:"GBDo",rate:1}],gbdoRate:1} : await Promise.race([getExchangeRates(),new Promise<any>(res=>setTimeout(()=>res({rates:[{symbol:tokenSymbol,rate:1}],gbdoRate:1}),8000))]);
 
     const calcResult:any = await calculateTotalPrice(

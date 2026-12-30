@@ -59,7 +59,7 @@ export const ShippingInfoStep: React.FC<{ currentStep: number; setCurrentStep: (
   const isDisabled =
     !userFirstName.trim() ||
     !userLastName.trim() ||
-    !userEmail.trim() ||
+    !userEmail.trim() || !!emailError ||
     !userAddress.trim() ||
     !userCity.trim() ||
     !userState.trim() ||
@@ -94,7 +94,7 @@ export const ShippingInfoStep: React.FC<{ currentStep: number; setCurrentStep: (
         <input
           type="email"
           value={userEmail}
-          onChange={handleEmailChange}
+          onChange={handleEmailChange} onBlur={(e) => { const err = getEmailValidationError(e.target.value); setEmailError(err); e.currentTarget.setCustomValidity(err); if (err) e.currentTarget.reportValidity(); }}
           placeholder="Email Address"
           className={`input w-full bg-black mt-2 rounded-md outline-none focus:outline-none ring-none border-none text-white placeholder:text-white/50 hover:bg-secondary/5 ${
           emailError ? "border-red-500" : ""
