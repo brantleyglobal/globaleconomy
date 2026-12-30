@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { useCheckoutStore } from "~~/components/purchase/useCheckoutStore";
 import { supportedCountries } from "~~/components/shipping/supportedCountries";
+import { getEmailValidationError } from "~~/lib/emailValidation";
 
 export const ShippingInfoStep: React.FC<{ currentStep: number; setCurrentStep: (step: number) => void }> = ({ currentStep, setCurrentStep }) => {
   const { setField, shippingInfo } = useCheckoutStore();
@@ -23,7 +24,7 @@ export const ShippingInfoStep: React.FC<{ currentStep: number; setCurrentStep: (
   // Basic email validation regex
   const validateEmail = (email: string): boolean => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    return emailRegex.test(email);
+    return getEmailValidationError(email) === "";
   };
 
   // Handle input change with validation
