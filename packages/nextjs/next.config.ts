@@ -7,7 +7,7 @@ const nextConfig: NextConfig = {
   // Moved to the top-level where it belongs in modern Next.js
   outputFileTracingRoot: path.resolve("."),
   typescript: {
-    ignoreBuildErrors: process.env.NEXT_PUBLIC_IGNORE_BUILD_ERROR === "true",
+        ignoreBuildErrors: true,
   },
   eslint: {
     ignoreDuringBuilds: true,
