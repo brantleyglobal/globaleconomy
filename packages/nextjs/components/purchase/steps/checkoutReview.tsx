@@ -23,7 +23,7 @@ export const CheckoutReviewStep: React.FC<Props> = ({
   checkoutAsset,
   paymentMethod,
   tokenSymbol,
-  estimatedTotal,
+  estimatedTotal, breakdown,
   variationTotal,
   quantity,
   deliveryDays,
@@ -138,7 +138,7 @@ export const CheckoutReviewStep: React.FC<Props> = ({
   }
 
   const estimatedTotalNumber = Number(estimatedTotal) || 0;
-  const totalIncludingShipping = (estimatedTotalNumber + shippingCost);  const paymentFeeRate = paymentMethod === "cash" ? 0.029 : paymentMethod === "paypal" ? 0.0395 : paymentMethod === "applepay" ? 0.02 : paymentMethod === "affirm" || paymentMethod === "klarna" || paymentMethod === "afterpay" ? 0.06 : 0;  const paymentFeeFixedUSD = paymentMethod === "cash" ? 0.3 : paymentMethod === "paypal" || paymentMethod === "applepay" || paymentMethod === "affirm" || paymentMethod === "klarna" || paymentMethod === "afterpay" ? 0.13 : 0;  const productTotal = (estimatedTotalNumber - paymentFeeFixedUSD / tokenRate) / (1 + 0.0025 + paymentFeeRate);  const platformFee = productTotal * 0.0025;  const paymentFee = productTotal * paymentFeeRate + paymentFeeFixedUSD / tokenRate;
+  const totalIncludingShipping = (estimatedTotalNumber + shippingCost);  const paymentFeeRate = paymentMethod === "cash" ? 0.029 : paymentMethod === "paypal" ? 0.0395 : paymentMethod === "applepay" ? 0.02 : paymentMethod === "affirm" || paymentMethod === "klarna" || paymentMethod === "afterpay" ? 0.06 : 0;  const paymentFeeFixedUSD = paymentMethod === "cash" ? 0.3 : paymentMethod === "paypal" || paymentMethod === "applepay" || paymentMethod === "affirm" || paymentMethod === "klarna" || paymentMethod === "afterpay" ? 0.13 : 0;  const productTotal = breakdown?.product ?? estimatedTotalNumber; const platformFee = breakdown?.platformFee ?? 0; const paymentFee = breakdown?.paymentFee ?? 0;
 
   return (
     <div className="flex flex-col h-full flex-full">
@@ -160,11 +160,8 @@ export const CheckoutReviewStep: React.FC<Props> = ({
             <p>
               Protocol Fee:{" "}
               <span className="font-semibold text-white">
-                {(0).toFixed(2)}
-                {((Number(estimatedTotal) * 25) / 10_000).toLocaleString("en-US", {
-                  minimumFractionDigits: 2,
-                  maximumFractionDigits: 2
-                })} 
+                
+                {platformFee.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})} 
               </span>
             </p>
           )}

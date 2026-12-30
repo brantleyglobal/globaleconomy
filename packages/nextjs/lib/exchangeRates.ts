@@ -190,7 +190,7 @@ const chainIdMap: Record<string, number> = {
   gnosis: 100
 };
 
-async function getSafeProvider(network: string): Promise<JsonRpcProvider | null> {
+const EXCHANGE_RATE_TIMEOUT_MS = 8000; const RPC_CALL_TIMEOUT_MS = 5000;  function withTimeout<T>(promise: Promise<T>, ms: number, label: string): Promise<T> {   return Promise.race([     promise,     new Promise<T>((_, reject) => setTimeout(() => reject(new Error(`${label} timed out after ${ms}ms`)), ms)),   ]); }  async function getSafeProvider(network: string): Promise<JsonRpcProvider | null> {
   const urls = rpcFallbacks[network];
   if (!urls?.length) return null;
 
@@ -241,7 +241,7 @@ async function fetchChainlinkRate(
     }
 
     const feed = new ethers.Contract(coin.chainlinkFeed, aggregatorAbi, provider);
-    const result = await feed.latestRoundData!();
+    const result = await withTimeout(feed.latestRoundData!(), RPC_CALL_TIMEOUT_MS, "Chainlink latestRoundData");
 
     if (!result || result[1] == null || result[3] == null) {
       //console.warn(`[Chainlink] Invalid response for ${coin.symbol}`, result);
@@ -513,7 +513,7 @@ export async function getExchangeRates(): Promise<{
 
   inFlightFetch = (async () => {
     try {
-      const stablecoinRatesRaw = await fetchStablecoinRates();
+      const stablecoinRatesRaw = await withTimeout(fetchStablecoinRates(), EXCHANGE_RATE_TIMEOUT_MS, "getExchangeRates");
 
       if (!stablecoinRatesRaw || stablecoinRatesRaw.length === 0) {
         const fallbackRates = generateFallbackRates();

@@ -37,7 +37,7 @@ export function ConfirmStep({
 }: Props) {
   const [showWalletNotice, setShowWalletNotice] = useState(false);
 
-  return (
+  const _amt=Number((summary as any)?.amount ?? amount ?? 0); const protocolFee=_amt*0.0025; const netAmount=_amt*0.9975; const gbdoFromNet=netAmount/1.05; return (
     <div className="flex flex-col flex-full h-full">
       <div className="flex justify-between items-center mb-4">
         <div>
@@ -111,7 +111,7 @@ export function ConfirmStep({
           <div className="text-sm text-gray-400 text-justify leading-relaxed mt-6 space-y-2">
             <p>
               This transaction is <span className="font-semibold text-red">Irreversible</span>. A{" "}
-              <span className="font-semibold text-white">.25%</span> protocol fee will be deducted from your
+              Protocol Fee (0.25%): {protocolFee.toFixed(2)} | Net: {netAmount.toFixed(2)} | GBDo/Dividend: {gbdoFromNet.toFixed(2)}. <span className="font-semibold text-white">.25%</span> protocol fee will be deducted from your
               deposited amount and issued dividend tokens will be based on the deposited amount less the protocol fee.
               Your investment and any rewards{" "}
               <span className="italic text-white">will not</span> be available until you reach your{" "}

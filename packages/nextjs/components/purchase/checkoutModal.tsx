@@ -69,7 +69,7 @@ const CheckoutModalBase = (
   ref: React.Ref<CheckoutModalRef>
 ) => {
 
-  const [currentStep, setCurrentStep] = useState<number>(0);
+  const breakdown = useCheckoutStore(s=>s.breakdown); const [currentStep, setCurrentStep] = useState<number>(0);
 
     // Legal and contract checks
   const [privacyAccepted, setPrivacyAccepted] = useState(false);
@@ -250,7 +250,8 @@ const CheckoutModalBase = (
     let subtotalGBDo = (basePrice + vTotal) * quantity;
     //console.log("[Pricing] Subtotal before Fees:", subtotalGBDo);
 
-    // Platform/protocol fee 0.25% (own charge, all methods); payment-method fee below is additional (Stripe/card etc.)    const platformFeeGBDo = subtotalGBDo * 0.0025;    subtotalGBDo += platformFeeGBDo;
+    // Platform/protocol fee 0.25% (own charge, all methods); payment-method fee below is additional (Stripe/card etc.)    const productGBDo = subtotalGBDo;
+    const productGBDo=subtotalGBDo; const platformFeeGBDo = subtotalGBDo * 0.0025;    subtotalGBDo += platformFeeGBDo;
     if (method === "stable" || method === "native") {
       const fee = 0;
       subtotalGBDo += fee;
@@ -324,29 +325,29 @@ const CheckoutModalBase = (
     );
     //console.log(`[Pricing] Final Price in ${effectiveSymbol}:`, finalPrice);
 
-    return {finalPrice, variationTotal};
+    const conv=gbdoRate/tokenRate!; const r2=(n:number)=>Math.round(n*100)/100; const product=r2(productGBDo*conv); const platformFee=r2(platformFeeGBDo*conv); const paymentFee=r2((subtotalGBDo-productGBDo-platformFeeGBDo)*conv); return {finalPrice:r2(product+platformFee+paymentFee),variationTotal,product,platformFee,paymentFee};
   }
 
   const [finalizing, setFinalizing] = useState(true);
 
   async function handleNext() {
-    const exchangeData = await getExchangeRates();
+    const exchangeData:any = paymentMethod==="cash" ? {rates:[{symbol:"GBDo",rate:1}],gbdoRate:1} : await Promise.race([getExchangeRates(),new Promise<any>(res=>setTimeout(()=>res({rates:[{symbol:tokenSymbol,rate:1}],gbdoRate:1}),8000))]);
 
-    const {finalPrice, variationTotal} = await calculateTotalPrice(
+    const calcResult:any = await calculateTotalPrice(
       selectedVariations,
       paymentMethod,
       cardType,
-      tokenSymbol,
+      paymentMethod === "cash" ? "GBDo" : tokenSymbol,
       exchangeData,
       basePriceInGBDo,
       quantity
     );
 
-    console.log("Total: ", finalPrice);
+    const {finalPrice,variationTotal}=calcResult; console.log("Total: ", finalPrice);
     console.log("Variation Total: ", variationTotal);
 
 
-    setField("estimatedTotal", finalPrice.toFixed(2));
+    setField("estimatedTotal", finalPrice.toFixed(2)); setField("breakdown",{product:calcResult.product,platformFee:calcResult.platformFee,paymentFee:calcResult.paymentFee,finalPrice}); setField("estimatedTotal", finalPrice.toFixed(2));
     setCurrentStep(5);
   }
 
@@ -380,13 +381,13 @@ const CheckoutModalBase = (
     }
 
     try {
-      const exchangeData = await getExchangeRates();
+      const exchangeData:any = paymentMethod==="cash" ? {rates:[{symbol:"GBDo",rate:1}],gbdoRate:1} : await Promise.race([getExchangeRates(),new Promise<any>(res=>setTimeout(()=>res({rates:[{symbol:tokenSymbol,rate:1}],gbdoRate:1}),8000))]);
 
-      const {finalPrice, variationTotal} = await calculateTotalPrice(
+      const calcResult:any = await calculateTotalPrice(
         selectedVariations,
         paymentMethod,
         cardType,
-        tokenSymbol,
+        paymentMethod === "cash" ? "GBDo" : tokenSymbol,
         exchangeData,
         basePriceInGBDo,
         quantity
@@ -460,7 +461,7 @@ const CheckoutModalBase = (
 
       const tokenRate = exchangeData.rates.find(r => r.symbol === "GBDo")?.rate ?? 1;
 
-      setField("estimatedTotal", finalPrice.toFixed(2));
+      setField("estimatedTotal", finalPrice.toFixed(2)); setField("estimatedTotal", finalPrice.toFixed(2));
       setField("asset", checkoutAsset);
 
       if (!checkoutAsset) throw new Error("checkoutAsset must be defined before initiating purchase");
@@ -651,7 +652,7 @@ const CheckoutModalBase = (
             checkoutAsset={checkoutAsset}
             paymentMethod={paymentMethod}
             tokenSymbol={tokenSymbol}
-            estimatedTotal={estimatedTotal}
+            estimatedTotal={estimatedTotal} breakdown={breakdown}
             variationTotal={variantTotal}
             quantity={quantity}
             deliveryDays={deliveryDays}
