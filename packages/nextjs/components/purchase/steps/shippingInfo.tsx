@@ -24,8 +24,6 @@ export const ShippingInfoStep: React.FC<{ currentStep: number; setCurrentStep: (
     
   // Basic email validation regex
   const validateEmail = (email: string) => getEmailValidationError(email) === "";
-    return emailRegex.test(email);
-  };
 
   // Handle input change with validation
   const handleEmailChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -35,7 +33,7 @@ export const ShippingInfoStep: React.FC<{ currentStep: number; setCurrentStep: (
     if (email === "" || validateEmail(email)) {
       setEmailError(""); // Clear error if empty or valid
     } else {
-      setEmailError("Please enter a valid email address");
+      setEmailError(getEmailValidationError(email));
     }
   };
 

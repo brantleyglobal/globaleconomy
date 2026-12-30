@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState }, { useState } from "react";
+import React, { useState } from "react";
 import { useCheckoutStore } from "~~/components/purchase/useCheckoutStore";
 import { supportedTokens } from "~~/components/constants/tokens";
 import { WalletConnectButton } from "~~/utils/globalEco/walletConnectButton";
@@ -60,7 +60,7 @@ export const PaymentMethodStep: React.FC<Props> = ({ currentStep, setCurrentStep
               className={`w-full block rounded-lg px-4 pt-4 pb-2 bg-black/40 hover:bg-secondary/10 transition-colors text-left ${
                 paymentMethod === "native" ? "bg-secondary/20 ring-2 ring-green-400" : ""
               }`}
-              disabled={paymentMethod === "native" && rpcUp === false}
+              
             >
               <div>
                 <h4 className="flex items-center gap-2 text-md mt-2 font-semibold text-white">
@@ -142,7 +142,7 @@ export const PaymentMethodStep: React.FC<Props> = ({ currentStep, setCurrentStep
             className={`max-h-[300px] sm:max-h-[300px] max-h-[200px] mt-4 overflow-y-auto rounded-lg border border-secondary/30 transition-all`}
           >
             <button
-              onClick={() => setField("paymentMethod", "cash"); setField("tokenSymbol", "GBDo")}
+              onClick={() => { setField("paymentMethod", "cash"); setField("tokenSymbol", "GBDo"); }}
               className={`w-full block rounded-lg p-4 bg-black/40 hover:bg-secondary/10 transition-colors text-left ${
                 paymentMethod === "cash" ? "bg-secondary/20 ring-2 ring-green-400" : ""
               }`}
@@ -213,6 +213,7 @@ export const PaymentMethodStep: React.FC<Props> = ({ currentStep, setCurrentStep
             >
               Next
             </button>
+          
           </div>
         </div>
       </div>
@@ -282,7 +283,7 @@ function SlidePanel({
                 clipRule="evenodd"
               />
             </svg>
-          </button>{isDisabled && <p className="text-xs text-red-500 mt-2">Select Stripe to continue without a wallet, or connect a wallet for GBDo/Stablecoin.</p>}
+          </button>
         </div>
         {/* Render children instead of description */}
         <div>{children}</div>

@@ -161,7 +161,7 @@ export const CheckoutReviewStep: React.FC<Props> = ({
               Protocol Fee:{" "}
               <span className="font-semibold text-white">
                 
-                {platformFee.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})})} 
+                {platformFee.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})} 
               </span>
             </p>
           )}

@@ -111,7 +111,7 @@ export function ConfirmStep({
           <div className="text-sm text-gray-400 text-justify leading-relaxed mt-6 space-y-2">
             <p>
               This transaction is <span className="font-semibold text-red">Irreversible</span>. A{" "}
-              <span className="font-semibold text-white">.25%</span> protocol fee will be deducted from your
+              Protocol Fee (0.25%): {protocolFee.toFixed(2)} | Net: {netAmount.toFixed(2)} | GBDo/Dividend: {gbdoFromNet.toFixed(2)}. <span className="font-semibold text-white">.25%</span> protocol fee will be deducted from your
               deposited amount and issued dividend tokens will be based on the deposited amount less the protocol fee.
               Your investment and any rewards{" "}
               <span className="italic text-white">will not</span> be available until you reach your{" "}
