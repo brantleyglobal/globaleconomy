@@ -1,5 +1,4 @@
 // app/layout.tsx (server)
-import EmailValidationGuard from "../components/email/EmailValidationGuard";
 import "../styles/globals.css";
 import ClientProviders from "~~/components/clientProviders";
 import { Toaster } from "react-hot-toast";
@@ -33,7 +32,7 @@ export default function RootLayout({
               },
             }}
           />*/}
-        <EmailValidationGuard/></ClientProviders>
+        </ClientProviders>
       </body>
     </html>
   );
