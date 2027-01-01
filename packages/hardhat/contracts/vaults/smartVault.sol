@@ -323,8 +323,6 @@ contract SmartVault is Initializable, UUPSUpgradeable, OwnableUpgradeable, Reent
             quarterLocker[nQ][nK].push(locker[i]);
             contractTracker[uQ][comQ][nK] = locker[i];
 
-            unchecked { i++; }
-
         }
 
         delete quarterLocker[cQ][key];
