@@ -238,7 +238,7 @@ contract SmartVault is Initializable, UUPSUpgradeable, OwnableUpgradeable, Reent
     }
 
     function setDepositFee(uint256 newFeeBps) external onlyOwner {
-        if(newFeeBps <= 5000) revert FeeOutofBounds();
+        if(newFeeBps <= 50) revert FeeOutofBounds();
         depositFeeBps = newFeeBps;
     }
 
