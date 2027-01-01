@@ -309,14 +309,13 @@ contract AssetPurchase is Initializable, OwnableUpgradeable, UUPSUpgradeable, Re
             uint256 minRate = (((baseAmount * decimalsCached) * r.min) / GBDr) / decimalsCached;
             uint256 maxRate = (((baseAmount * decimalsCached) * r.max) / GBDr) / decimalsCached;
 
-            if (baseAmount < minRate || baseAmount > maxRate) {
+            if (total < minRate || total > maxRate) {
                 total = minRate;
             }
             
             fee = (total * feeBasisPoints) / MAX_BPS;
 
             // Secure payment extraction barrier line item
-            //SafeERC20.safeTransferFrom(IERC20(stable), buyer, address(this), total);
         }
 
         _savePurchase(
@@ -520,96 +519,96 @@ contract AssetPurchase is Initializable, OwnableUpgradeable, UUPSUpgradeable, Re
 
     function initializeAccumBase() public {
         // ESeries standard shipping rates (productIds: 120720, 120745, 120770)
-        _setBaseAmount(120720, 0, 15400 + 180);
-        _setBaseAmount(120720, 1, 15400 + 250);
-        _setBaseAmount(120720, 2, 15400 + 220);
-        _setBaseAmount(120720, 3, 15400 + 230);
-        _setBaseAmount(120720, 4, 15400 + 260);
-        _setBaseAmount(120720, 5, 15400 + 210);
-        _setBaseAmount(120720, 6, 15400 + 280);
-        _setBaseAmount(120720, 7, 15400 + 300);
-        _setBaseAmount(120720, 8, 15400 + 350);
+        _setBaseAmount(120720, 0, (15400 + 180) * 1e18);
+        _setBaseAmount(120720, 1, (15400 + 250) * 1e18);
+        _setBaseAmount(120720, 2, (15400 + 220) * 1e18));
+        _setBaseAmount(120720, 3, (15400 + 230) * 1e18));
+        _setBaseAmount(120720, 4, (15400 + 260) * 1e18));
+        _setBaseAmount(120720, 5, (15400 + 210) * 1e18));
+        _setBaseAmount(120720, 6, (15400 + 280) * 1e18));
+        _setBaseAmount(120720, 7, (15400 + 300) * 1e18));
+        _setBaseAmount(120720, 8, (15400 + 350) * 1e18));
 
-        _setBaseAmount(120745, 0, 16500 + 180);
-        _setBaseAmount(120745, 1, 16500 + 250);
-        _setBaseAmount(120745, 2, 16500 + 220);
-        _setBaseAmount(120745, 3, 16500 + 230);
-        _setBaseAmount(120745, 4, 16500 + 260);
-        _setBaseAmount(120745, 5, 16500 + 210);
-        _setBaseAmount(120745, 6, 16500 + 280);
-        _setBaseAmount(120745, 7, 16500 + 300);
-        _setBaseAmount(120745, 8, 16500 + 350);
+        _setBaseAmount(120745, 0, (16500 + 180) * 1e18));
+        _setBaseAmount(120745, 1, (16500 + 250) * 1e18));
+        _setBaseAmount(120745, 2, (16500 + 220) * 1e18));
+        _setBaseAmount(120745, 3, (16500 + 230) * 1e18));
+        _setBaseAmount(120745, 4, (16500 + 260) * 1e18));
+        _setBaseAmount(120745, 5, (16500 + 210) * 1e18));
+        _setBaseAmount(120745, 6, (16500 + 280) * 1e18));
+        _setBaseAmount(120745, 7, (16500 + 300) * 1e18));
+        _setBaseAmount(120745, 8, (16500 + 350) * 1e18));
 
-        _setBaseAmount(120770, 0, 17600 + 180);
-        _setBaseAmount(120770, 1, 17600 + 250);
-        _setBaseAmount(120770, 2, 17600 + 220);
-        _setBaseAmount(120770, 3, 17600 + 230);
-        _setBaseAmount(120770, 4, 17600 + 260);
-        _setBaseAmount(120770, 5, 17600 + 210);
-        _setBaseAmount(120770, 6, 17600 + 280);
-        _setBaseAmount(120770, 7, 17600 + 300);
-        _setBaseAmount(120770, 8, 17600 + 350);
+        _setBaseAmount(120770, 0, (17600 + 180) * 1e18));
+        _setBaseAmount(120770, 1, (17600 + 250) * 1e18));
+        _setBaseAmount(120770, 2, (17600 + 220) * 1e18));
+        _setBaseAmount(120770, 3, (17600 + 230) * 1e18));
+        _setBaseAmount(120770, 4, (17600 + 260) * 1e18));
+        _setBaseAmount(120770, 5, (17600 + 210) * 1e18));
+        _setBaseAmount(120770, 6, (17600 + 280) * 1e18));
+        _setBaseAmount(120770, 7, (17600 + 300) * 1e18));
+        _setBaseAmount(120770, 8, (17600 + 350) * 1e18));
 
         // XSeries heavy shipping rates (productIds: 1207100, 1207200, 1207300,... up to 1207600)
-        _setBaseAmount(1207100, 0, 47300 + 450);
-        _setBaseAmount(1207100, 1, 47300 + 650);
-        _setBaseAmount(1207100, 2, 47300 + 600);
-        _setBaseAmount(1207100, 3, 47300 + 620);
-        _setBaseAmount(1207100, 4, 47300 + 700);
-        _setBaseAmount(1207100, 5, 47300 + 580);
-        _setBaseAmount(1207100, 6, 47300 + 750);
-        _setBaseAmount(1207100, 7, 47300 + 800);
-        _setBaseAmount(1207100, 8, 47300 + 900);
+        _setBaseAmount(1207100, 0, (47300 + 450) * 1e18));
+        _setBaseAmount(1207100, 1, (47300 + 650) * 1e18));
+        _setBaseAmount(1207100, 2, (47300 + 600) * 1e18));
+        _setBaseAmount(1207100, 3, (47300 + 620) * 1e18));
+        _setBaseAmount(1207100, 4, (47300 + 700) * 1e18));
+        _setBaseAmount(1207100, 5, (47300 + 580) * 1e18));
+        _setBaseAmount(1207100, 6, (47300 + 750) * 1e18));
+        _setBaseAmount(1207100, 7, (47300 + 800) * 1e18));
+        _setBaseAmount(1207100, 8, (47300 + 900) * 1e18));
 
-        _setBaseAmount(1207200, 0, 58300 + 450);
-        _setBaseAmount(1207200, 1, 58300 + 650);
-        _setBaseAmount(1207200, 2, 58300 + 600);
-        _setBaseAmount(1207200, 3, 58300 + 620);
-        _setBaseAmount(1207200, 4, 58300 + 700);
-        _setBaseAmount(1207200, 5, 58300 + 580);
-        _setBaseAmount(1207200, 6, 58300 + 750);
-        _setBaseAmount(1207200, 7, 58300 + 800);
-        _setBaseAmount(1207200, 8, 58300 + 900);
+        _setBaseAmount(1207200, 0, (58300 + 450) * 1e18));
+        _setBaseAmount(1207200, 1, (58300 + 650) * 1e18));
+        _setBaseAmount(1207200, 2, (58300 + 600) * 1e18));
+        _setBaseAmount(1207200, 3, (58300 + 620) * 1e18));
+        _setBaseAmount(1207200, 4, (58300 + 700) * 1e18));
+        _setBaseAmount(1207200, 5, (58300 + 580) * 1e18));
+        _setBaseAmount(1207200, 6, (58300 + 750) * 1e18));
+        _setBaseAmount(1207200, 7, (58300 + 800) * 1e18));
+        _setBaseAmount(1207200, 8, (58300 + 900) * 1e18));
 
-        _setBaseAmount(1207300, 0, 69300 + 450);
-        _setBaseAmount(1207300, 1, 69300 + 650);
-        _setBaseAmount(1207300, 2, 69300 + 600);
-        _setBaseAmount(1207300, 3, 69300 + 620);
-        _setBaseAmount(1207300, 4, 69300 + 700);
-        _setBaseAmount(1207300, 5, 69300 + 580);
-        _setBaseAmount(1207300, 6, 69300 + 750);
-        _setBaseAmount(1207300, 7, 69300 + 800);
-        _setBaseAmount(1207300, 8, 69300 + 900);
+        _setBaseAmount(1207300, 0, (69300 + 450) * 1e18));
+        _setBaseAmount(1207300, 1, (69300 + 650) * 1e18));
+        _setBaseAmount(1207300, 2, (69300 + 600) * 1e18));
+        _setBaseAmount(1207300, 3, (69300 + 620) * 1e18));
+        _setBaseAmount(1207300, 4, (69300 + 700) * 1e18));
+        _setBaseAmount(1207300, 5, (69300 + 580) * 1e18));
+        _setBaseAmount(1207300, 6, (69300 + 750) * 1e18));
+        _setBaseAmount(1207300, 7, (69300 + 800) * 1e18));
+        _setBaseAmount(1207300, 8, (69300 + 900) * 1e18));
 
-        _setBaseAmount(1207400, 0, 80300 + 450);
-        _setBaseAmount(1207400, 1, 80300 + 650);
-        _setBaseAmount(1207400, 2, 80300 + 600);
-        _setBaseAmount(1207400, 3, 80300 + 620);
-        _setBaseAmount(1207400, 4, 80300 + 700);
-        _setBaseAmount(1207400, 5, 80300 + 580);
-        _setBaseAmount(1207400, 6, 80300 + 750);
-        _setBaseAmount(1207400, 7, 80300 + 800);
-        _setBaseAmount(1207400, 8, 80300 + 900);
+        _setBaseAmount(1207400, 0, (80300 + 450) * 1e18));
+        _setBaseAmount(1207400, 1, (80300 + 650) * 1e18));
+        _setBaseAmount(1207400, 2, (80300 + 600) * 1e18));
+        _setBaseAmount(1207400, 3, (80300 + 620) * 1e18));
+        _setBaseAmount(1207400, 4, (80300 + 700) * 1e18));
+        _setBaseAmount(1207400, 5, (80300 + 580) * 1e18));
+        _setBaseAmount(1207400, 6, (80300 + 750) * 1e18));
+        _setBaseAmount(1207400, 7, (80300 + 800) * 1e18));
+        _setBaseAmount(1207400, 8, (80300 + 900) * 1e18));
 
-        _setBaseAmount(1207500, 0, 88000 + 450);
-        _setBaseAmount(1207500, 1, 88000 + 650);
-        _setBaseAmount(1207500, 2, 88000 + 600);
-        _setBaseAmount(1207500, 3, 88000 + 620);
-        _setBaseAmount(1207500, 4, 88000 + 700);
-        _setBaseAmount(1207500, 5, 88000 + 580);
-        _setBaseAmount(1207500, 6, 88000 + 750);
-        _setBaseAmount(1207500, 7, 88000 + 800);
-        _setBaseAmount(1207500, 8, 88000 + 900);
+        _setBaseAmount(1207500, 0, (88000 + 450) * 1e18));
+        _setBaseAmount(1207500, 1, (88000 + 650) * 1e18));
+        _setBaseAmount(1207500, 2, (88000 + 600) * 1e18));
+        _setBaseAmount(1207500, 3, (88000 + 620) * 1e18));
+        _setBaseAmount(1207500, 4, (88000 + 700) * 1e18));
+        _setBaseAmount(1207500, 5, (88000 + 580) * 1e18));
+        _setBaseAmount(1207500, 6, (88000 + 750) * 1e18));
+        _setBaseAmount(1207500, 7, (88000 + 800) * 1e18));
+        _setBaseAmount(1207500, 8, (88000 + 900) * 1e18));
 
-        _setBaseAmount(1207600, 0, 99000 + 450);
-        _setBaseAmount(1207600, 1, 99000 + 650);
-        _setBaseAmount(1207600, 2, 99000 + 600);
-        _setBaseAmount(1207600, 3, 99000 + 620);
-        _setBaseAmount(1207600, 4, 99000 + 700);
-        _setBaseAmount(1207600, 5, 99000 + 580);
-        _setBaseAmount(1207600, 6, 99000 + 750);
-        _setBaseAmount(1207600, 7, 99000 + 800);
-        _setBaseAmount(1207600, 8, 99000 + 900);
+        _setBaseAmount(1207600, 0, (99000 + 450) * 1e18));
+        _setBaseAmount(1207600, 1, (99000 + 650) * 1e18));
+        _setBaseAmount(1207600, 2, (99000 + 600) * 1e18));
+        _setBaseAmount(1207600, 3, (99000 + 620) * 1e18));
+        _setBaseAmount(1207600, 4, (99000 + 700) * 1e18));
+        _setBaseAmount(1207600, 5, (99000 + 580) * 1e18));
+        _setBaseAmount(1207600, 6, (99000 + 750) * 1e18));
+        _setBaseAmount(1207600, 7, (99000 + 800) * 1e18));
+        _setBaseAmount(1207600, 8, (99000 + 900) * 1e18));
     }
 
     function _populateGlobals() external {
