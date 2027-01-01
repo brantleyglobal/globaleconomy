@@ -455,7 +455,7 @@ contract SmartVault is Initializable, UUPSUpgradeable, OwnableUpgradeable, Reent
         
         _recordDeposit(d);
 
-        emit Deposited(mintedTokenAddress, gbdAmountOut, checkMate, keyEntry, committedQuarters);
+        emit Deposited(investor, gbdAmountOut, checkMate, keyEntry, committedQuarters);
     }
 
     function _recordDeposit(Deposit storage d) internal {
