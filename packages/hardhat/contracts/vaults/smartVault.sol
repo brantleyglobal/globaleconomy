@@ -243,7 +243,7 @@ contract SmartVault is Initializable, UUPSUpgradeable, OwnableUpgradeable, Reent
     }
 
     function setFeeRecipient(address newRecipient) external onlyOwner {
-        if(newRecipient != address(0)) revert InvalidAddress(newRecipient);
+        if(newRecipient == address(0)) revert InvalidAddress(newRecipient);
         feeRecipient = newRecipient;
     }
 
