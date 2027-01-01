@@ -364,6 +364,7 @@ contract AssetPurchase is Initializable, OwnableUpgradeable, UUPSUpgradeable, Re
         p.purchaseTxHash = h.depositHash;
         p.purchaseSetter = msg.sender;
         p.configs = h.configs;
+        p.timestamp = h.ts;
         
         purchaseTimestamps.push(h.ts);
 
