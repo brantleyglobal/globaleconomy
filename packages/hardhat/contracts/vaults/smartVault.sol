@@ -265,27 +265,29 @@ contract SmartVault is Initializable, UUPSUpgradeable, OwnableUpgradeable, Reent
     function initCalldates(uint256 ts, uint256 sIndex, uint256 eIndex) public {
         if(!_isAdmin(msg.sender)) revert NotAuthorized();
 
-        (uint256 year, uint256 key,) = ts.timestampToDate();
+        if (payoutToken != address(0)) {
+            (uint256 year, uint256 key,) = ts.timestampToDate();
 
-        uint256 quarter = 0;
-        unchecked { quarter= (key - 1) / 3; }
+            uint256 quarter = 0;
+            unchecked { quarter= (key - 1) / 3; }
 
-        uint256 cQ;
-        unchecked { cQ = year * 4 + quarter; }
+            uint256 cQ;
+            unchecked { cQ = year * 4 + quarter; }
 
-        for (uint256 i = sIndex; i < eIndex;) {
-            GlobalDollarT token = GlobalDollarT(stakeables[i]); // Cache contract instance
+            for (uint256 i = sIndex; i < eIndex;) {
+                GlobalDollarT token = GlobalDollarT(stakeables[i]); // Cache contract instance
 
-            // Single external call gas cost minimized by fetching values into memory
-            token.update(cQ, key, ts);
-            uint256 mK = token.monthKey();
-            uint256 comQ = token.committedQuarters();
-            uint256 uQ = token.unlockQuarter();
-            uint256 rE = token.comingQuarter();
+                // Single external call gas cost minimized by fetching values into memory
+                token.update(cQ, key, ts);
+                uint256 mK = token.monthKey();
+                uint256 comQ = token.committedQuarters();
+                uint256 uQ = token.unlockQuarter();
+                uint256 rE = token.comingQuarter();
 
-            quarterLocker[rE][mK].push(stakeables[i]);
-            contractTracker[uQ][comQ][mK] = (stakeables[i]);
-            unchecked { i++; }
+                quarterLocker[rE][mK].push(stakeables[i]);
+                contractTracker[uQ][comQ][mK] = (stakeables[i]);
+                unchecked { i++; }
+            }
         }
 
     }
