@@ -309,7 +309,7 @@ contract SmartVault is Initializable, UUPSUpgradeable, OwnableUpgradeable, Reent
         address[] memory locker = quarterLocker[cQ][key];
         uint256 contractTotal = locker.length;
 
-        for(uint256 i = 0; i < contractTotal; i++) {
+        for(uint256 i = 0; i < contractTotal;) {
             GlobalDollarT token = GlobalDollarT(locker[i]);
             uint256 comQ = token.committedQuarters();
 
@@ -322,6 +322,7 @@ contract SmartVault is Initializable, UUPSUpgradeable, OwnableUpgradeable, Reent
 
             quarterLocker[nQ][nK].push(locker[i]);
             contractTracker[uQ][comQ][nK] = locker[i];
+            unchecked { i++; }
 
         }
 
